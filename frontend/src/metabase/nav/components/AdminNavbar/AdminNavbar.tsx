@@ -10,10 +10,9 @@ import { useDispatch, useSelector } from "metabase/lib/redux";
 import { useRegisterShortcut } from "metabase/palette/hooks/useRegisterShortcut";
 import { getIsPaidPlan } from "metabase/selectors/settings";
 import { getUserIsAdmin } from "metabase/selectors/user";
+import { useSetting } from "metabase/common/hooks";
 import { Button, Icon } from "metabase/ui";
 import type { AdminPath } from "metabase-types/store";
-
-import StoreLink from "../StoreLink";
 
 import { AdminNavItem } from "./AdminNavItem";
 import { AdminNavLink } from "./AdminNavItem.styled";
@@ -42,6 +41,7 @@ export const AdminNavbar = ({
   const isPaidPlan = useSelector(getIsPaidPlan);
   const isAdmin = useSelector(getUserIsAdmin);
   const dispatch = useDispatch();
+  const applicationName = useSetting("application-name");
 
   useRegisterShortcut(
     [
@@ -72,8 +72,7 @@ export const AdminNavbar = ({
       <AdminLogoLink to="/admin">
         <AdminLogoContainer>
           <LogoIcon className={cx(CS.textBrand, CS.my2)} dark />
-          {/* eslint-disable-next-line no-literal-metabase-strings -- Metabase settings */}
-          <AdminLogoText>{t`Metabase Admin`}</AdminLogoText>
+          <AdminLogoText>{t`${applicationName} Admin`}</AdminLogoText>
         </AdminLogoContainer>
       </AdminLogoLink>
 
@@ -91,7 +90,6 @@ export const AdminNavbar = ({
           ))}
         </AdminNavbarItems>
 
-        {!isPaidPlan && isAdmin && <StoreLink />}
         <AdminExitLink
           to="/"
           data-testid="exit-admin"

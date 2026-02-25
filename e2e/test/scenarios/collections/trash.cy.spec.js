@@ -78,7 +78,7 @@ describe("scenarios > collections > trash", () => {
       cy.findByText("New").click();
     });
 
-    H.popover().findByText("Question").click();
+    H.popover().findByText("KPI").click();
     H.entityPickerModal().within(() => {
       H.entityPickerModalTab("Collections").click();
       cy.findByText("Our analytics").should("exist");

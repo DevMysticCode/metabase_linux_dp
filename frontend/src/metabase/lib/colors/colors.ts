@@ -399,8 +399,8 @@ export const colorConfig = {
     dark: baseColors.brand[20],
   },
   "metabase-brand": {
-    light: baseColors.blue[40], // not for whitelabeling
-    dark: baseColors.blue[40], // not for whitelabeling
+    light: "#0d6efd", // not for whitelabeling
+    dark: "#0d6efd", // not for whitelabeling
   },
   "saturated-blue": {
     light: baseColors.ocean[60],

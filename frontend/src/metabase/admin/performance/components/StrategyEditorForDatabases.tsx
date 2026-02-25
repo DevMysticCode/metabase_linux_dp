@@ -1,3 +1,5 @@
+import type { CacheableModel } from "metabase-types/api";
+import { CacheDurationUnit } from "metabase-types/api";
 import { useEffect, useMemo, useState } from "react";
 import type { InjectedRouter, Route } from "react-router";
 import { withRouter } from "react-router";
@@ -5,13 +7,10 @@ import { t } from "ttag";
 import { findWhere } from "underscore";
 
 import { SettingsPageWrapper } from "metabase/admin/components/SettingsSection";
-import { UpsellCacheConfig } from "metabase/admin/upsells";
 import { useListDatabasesQuery } from "metabase/api";
 import { DelayedLoadingAndErrorWrapper } from "metabase/common/components/LoadingAndErrorWrapper/DelayedLoadingAndErrorWrapper";
 import { PLUGIN_CACHING } from "metabase/plugins";
 import { Flex } from "metabase/ui";
-import type { CacheableModel } from "metabase-types/api";
-import { CacheDurationUnit } from "metabase-types/api";
 
 import { rootId } from "../constants/simple";
 import { useCacheConfigs } from "../hooks/useCacheConfigs";
@@ -164,7 +163,6 @@ const StrategyEditorForDatabases_Base = ({
             )}
           </Panel>
         </RoundedBox>
-        <UpsellCacheConfig location="performance-data_cache" />
       </Flex>
     </SettingsPageWrapper>
   );

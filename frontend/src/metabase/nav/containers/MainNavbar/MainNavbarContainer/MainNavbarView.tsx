@@ -1,14 +1,12 @@
 import { useDisclosure } from "@mantine/hooks";
+import type { Bookmark, Collection } from "metabase-types/api";
 import type { MouseEvent } from "react";
 import { useCallback, useMemo } from "react";
 import { t } from "ttag";
 import _ from "underscore";
 
 import ErrorBoundary from "metabase/ErrorBoundary";
-import {
-  isExamplesCollection,
-  isRootTrashCollection,
-} from "metabase/collections/utils";
+import { isRootTrashCollection } from "metabase/collections/utils";
 import { Tree } from "metabase/common/components/tree";
 import { useSetting, useUserSetting } from "metabase/common/hooks";
 import { useIsAtHomepageDashboard } from "metabase/common/hooks/use-is-at-homepage-dashboard";
@@ -28,7 +26,6 @@ import {
   type IconProps,
   Tooltip,
 } from "metabase/ui";
-import type { Bookmark, Collection } from "metabase-types/api";
 
 import {
   PaddedSidebarLink,
@@ -47,7 +44,6 @@ import type { SelectedItem } from "../types";
 import { AddDataModal } from "./AddDataModal";
 import BookmarkList from "./BookmarkList";
 import { BrowseNavSection } from "./BrowseNavSection";
-import { GettingStartedSection } from "./GettingStartedSection";
 
 interface CollectionTreeItem extends Collection {
   icon: IconName | IconProps;
@@ -119,20 +115,12 @@ export function MainNavbarView({
     [isAtHomepageDashboard, onItemSelect],
   );
 
-  const [regularCollections, trashCollection, examplesCollection] =
-    useMemo(() => {
-      return [
-        collections.filter(
-          (c) => !isRootTrashCollection(c) && !isExamplesCollection(c),
-        ),
-        collections.find(isRootTrashCollection),
-        collections.find(isExamplesCollection),
-      ];
-    }, [collections]);
-
-  const isNewInstance = useSelector(getIsNewInstance);
-  const canAccessOnboarding = useSelector(getCanAccessOnboardingPage);
-  const shouldDisplayGettingStarted = isNewInstance && canAccessOnboarding;
+  const [regularCollections, trashCollection] = useMemo(() => {
+    return [
+      collections.filter((c) => !isRootTrashCollection(c)),
+      collections.find(isRootTrashCollection),
+    ];
+  }, [collections]);
 
   const activeUsersCount = useSetting("active-users-count");
   const areThereOtherUsers = (activeUsersCount ?? 0) > 1;
@@ -152,31 +140,6 @@ export function MainNavbarView({
               {t`Home`}
             </PaddedSidebarLink>
           </SidebarSection>
-
-          {shouldDisplayGettingStarted && (
-            <SidebarSection>
-              <ErrorBoundary>
-                <GettingStartedSection
-                  nonEntityItem={nonEntityItem}
-                  onAddDataModalOpen={() => {
-                    trackAddDataModalOpened("getting-started");
-                    openAddDataModal();
-                  }}
-                >
-                  {examplesCollection && (
-                    <Tree
-                      data={[examplesCollection]}
-                      selectedId={collectionItem?.id}
-                      onSelect={onItemSelect}
-                      TreeNode={SidebarCollectionLink}
-                      role="tree"
-                      aria-label="examples-collection-tree"
-                    />
-                  )}
-                </GettingStartedSection>
-              </ErrorBoundary>
-            </SidebarSection>
-          )}
 
           {bookmarks.length > 0 && (
             <SidebarSection>

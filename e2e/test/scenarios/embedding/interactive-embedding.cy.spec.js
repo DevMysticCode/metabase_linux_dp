@@ -9,11 +9,12 @@ import {
   SECOND_COLLECTION_ID,
   THIRD_COLLECTION_ID,
 } from "e2e/support/cypress_sample_instance_data";
-import { uuid } from "metabase/lib/uuid";
 import {
   createMockDashboardCard,
   createMockTextDashboardCard,
 } from "metabase-types/api/mocks";
+
+import { uuid } from "metabase/lib/uuid";
 
 const { ORDERS, ORDERS_ID } = SAMPLE_DATABASE;
 const { ALL_USERS_GROUP } = USER_GROUPS;
@@ -245,7 +246,7 @@ describe("scenarios > embedding > full app", () => {
         });
 
         cy.button("New").click();
-        H.popover().findByText("Question").click();
+        H.popover().findByText("KPI").click();
         H.popover().findByText("Orders").click();
 
         // Multi-stage data picker
@@ -260,7 +261,7 @@ describe("scenarios > embedding > full app", () => {
         });
 
         cy.button("New").click();
-        H.popover().findByText("Question").click();
+        H.popover().findByText("KPI").click();
         H.popover().within(() => {
           cy.findByText("Raw Data").click();
           cy.findByText("Orders").click();
@@ -344,7 +345,7 @@ describe("scenarios > embedding > full app", () => {
         qs: { new_button: true, ...searchParameters },
       });
       cy.button("New").click();
-      H.popover().findByText("Question").click();
+      H.popover().findByText("KPI").click();
     }
 
     function clickOnDataSource(sourceName) {
@@ -835,7 +836,7 @@ describe("scenarios > embedding > full app", () => {
         },
       });
       cy.button("New").click();
-      H.popover().findByText("Question").click();
+      H.popover().findByText("KPI").click();
     }
 
     function selectTable({ tableName, schemaName, databaseName }) {

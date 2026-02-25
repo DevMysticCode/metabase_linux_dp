@@ -175,8 +175,7 @@ export const saveDashboardPdf = async ({
 }: SavePdfProps) => {
   const originalFileName = `${dashboardName}.pdf`;
   const fileName = includeBranding
-    ? // eslint-disable-next-line no-literal-metabase-strings -- Used explicitly in non-whitelabeled instances
-      `Metabase - ${originalFileName}`
+    ? `Vibe - ${originalFileName}`
     : originalFileName;
 
   const dashboardRoot = document.querySelector(selector);
@@ -341,12 +340,7 @@ export const saveDashboardPdf = async ({
       );
 
       if (isFirstPage && includeBranding) {
-        const url =
-          "https://www.metabase.com?utm_source=product&utm_medium=export&utm_campaign=exports_branding&utm_content=pdf_export";
-
-        pdf.link(PAGE_PADDING, PAGE_PADDING, contentWidth, brandingHeight, {
-          url,
-        });
+        // Branding element is displayed without any link
       }
     }
 

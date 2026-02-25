@@ -93,7 +93,7 @@ function QuestionPickerInner({
               leftSection={<Icon aria-hidden name="insight" />}
               onClick={onNewQuestion}
             >
-              {t`New Question`}
+              {t`New KPI`}
             </Button>
           )}
           {hasNativeWrite && !isEmbeddingSdk() && (

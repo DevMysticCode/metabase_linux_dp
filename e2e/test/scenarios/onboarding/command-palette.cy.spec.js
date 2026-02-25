@@ -84,7 +84,7 @@ describe("command palette", () => {
       H.commandPaletteInput().should("exist");
 
       cy.log("does not show actions if there is no search query");
-      cy.findByText("New question").should("not.exist");
+      cy.findByText("New KPI").should("not.exist");
       cy.findByText("New SQL query").should("not.exist");
       cy.findByText("New dashboard").should("not.exist");
       cy.findByText("New collection").should("not.exist");

@@ -54,7 +54,7 @@ const NewItemMenuView = ({
           })}
           leftSection={<Icon name="insight" />}
         >
-          {t`Question`}
+          {t`KPI`}
         </Menu.Item>,
       );
     }

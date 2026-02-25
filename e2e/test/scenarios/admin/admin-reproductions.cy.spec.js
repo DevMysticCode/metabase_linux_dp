@@ -106,7 +106,7 @@ describe("issue 41765", { tags: "@external" }, () => {
   function openWritableDatabaseQuestion() {
     // start new question without navigating
     H.appBar().findByText("New").click();
-    H.popover().findByText("Question").click();
+    H.popover().findByText("KPI").click();
 
     H.entityPickerModal().within(() => {
       cy.findByText("Tables").click();

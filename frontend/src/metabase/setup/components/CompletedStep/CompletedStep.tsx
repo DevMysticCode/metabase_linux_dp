@@ -5,6 +5,7 @@ import { t } from "ttag";
 import ButtonsS from "metabase/css/components/buttons.module.css";
 import { trackSimpleEvent } from "metabase/lib/analytics";
 import { useSelector } from "metabase/lib/redux";
+import { useSetting } from "metabase/common/hooks";
 import { subscribeToNewsletter } from "metabase/setup/utils";
 import { Switch, Title } from "metabase/ui";
 
@@ -15,6 +16,7 @@ import { StepBody, StepFooter, StepRoot } from "./CompletedStep.styled";
 export const CompletedStep = (): JSX.Element | null => {
   const [checkboxValue, setCheckboxValue] = useState(false);
   const email = useSelector(getUserEmail);
+  const applicationName = useSetting("application-name");
 
   const isStepActive = useSelector((state) =>
     getIsStepActive(state, "completed"),
@@ -60,7 +62,7 @@ export const CompletedStep = (): JSX.Element | null => {
           )}
           href={baseUrl}
         >
-          {t`Take me to Metabase`}
+          {t`Take me to ${applicationName}`}
         </a>
       </StepFooter>
     </StepRoot>

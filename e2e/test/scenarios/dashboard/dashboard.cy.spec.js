@@ -86,7 +86,7 @@ describe("scenarios > dashboard", () => {
         "Should create new question from an empty dashboard (metabase#31848)",
       );
       cy.findByTestId("dashboard-empty-state").button("Add a chart").click();
-      cy.findByTestId("new-button-bar").findByText("New Question").click();
+      cy.findByTestId("new-button-bar").findByText("New KPI").click();
 
       H.entityPickerModal().within(() => {
         H.entityPickerModalTab("Collections").click();
@@ -1350,7 +1350,7 @@ describe("scenarios > dashboard", () => {
       if (options.openSidebar) {
         H.openQuestionsSidebar();
       }
-      cy.findByText("New Question").click();
+      cy.findByText("New KPI").click();
       H.modal()
         .should("exist")
         .within(() => {

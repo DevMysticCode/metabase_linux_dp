@@ -374,7 +374,7 @@ describe("Dashboard > Dashboard Questions", () => {
       cy.visit("/");
 
       cy.findByLabelText("Navigation bar").findByText("New").click();
-      H.popover().findByText("Question").click();
+      H.popover().findByText("KPI").click();
       H.entityPickerModal().within(() => {
         H.entityPickerModalTab("Tables").click();
         cy.findByText("Orders").click();

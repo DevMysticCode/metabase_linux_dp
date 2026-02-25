@@ -93,7 +93,6 @@ function DataPermissionsPage({
       diff={diff as PermissionsGraph}
       isDirty={isDirty}
       route={route}
-      helpContent={<DataPermissionsHelp />}
       showSplitPermsModal={showSplitPermsModal}
     >
       {children}

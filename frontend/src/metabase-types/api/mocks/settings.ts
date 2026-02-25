@@ -167,7 +167,7 @@ export const createMockSettings = (
   "application-font": "Lato",
   "application-font-files": [],
   // eslint-disable-next-line no-literal-metabase-strings -- This is a mock
-  "application-name": "Metabase",
+  "application-name": "Vibe",
   "application-favicon-url": "",
   "available-fonts": [],
   "available-locales": [
@@ -218,6 +218,7 @@ export const createMockSettings = (
   "custom-formatting": {},
   "custom-homepage": false,
   "custom-homepage-dashboard": null,
+  "home-redirect-url": "",
   "help-link": "metabase",
   "help-link-custom-destination": "",
   "deprecation-notice-version": undefined,

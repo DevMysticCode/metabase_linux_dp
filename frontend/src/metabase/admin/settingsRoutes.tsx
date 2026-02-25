@@ -33,10 +33,10 @@ export const getSettingsRoutes = () => (
   >
     <IndexRedirect to="general" />
     <Route path="general" component={GeneralSettingsPage} />
-    <Route path="updates" component={UpdatesSettingsPage} />
+    {/* <Route path="updates" component={UpdatesSettingsPage} />
     <Route path="email" component={EmailSettingsPage} />
-    <Route path="notifications" component={NotificationSettingsPage} />
-    <Route
+    <Route path="notifications" component={NotificationSettingsPage} /> */}
+    {/* <Route
       path="authentication"
       component={() => <AuthenticationSettingsPage tab="authentication" />}
     />
@@ -57,17 +57,17 @@ export const getSettingsRoutes = () => (
     <Route
       path="authentication/jwt"
       component={() => <PLUGIN_AUTH_PROVIDERS.SettingsJWTForm />}
-    />
+    /> */}
     <Route path="maps" component={MapsSettingsPage} />
     <Route path="localization" component={LocalizationSettingsPage} />
-    <Route path="uploads" component={UploadSettingsPage} />
+    {/* <Route path="uploads" component={UploadSettingsPage} /> */}
     <Route
       path="python-runner"
       component={PLUGIN_TRANSFORMS_PYTHON.PythonRunnerSettingsPage}
     />
     <Route path="public-sharing" component={PublicSharingSettingsPage} />
-    <Route path="license" component={LicenseSettingsPage} />
-    <Route path="appearance" component={() => <AppearanceSettingsPage />} />
+    {/* <Route path="license" component={LicenseSettingsPage} /> */}
+    {/* <Route path="appearance" component={() => <AppearanceSettingsPage />} />
     <Route
       path="whitelabel"
       component={() => <AppearanceSettingsPage tab="branding" />}
@@ -80,7 +80,7 @@ export const getSettingsRoutes = () => (
       path="whitelabel/conceal-metabase"
       component={() => <AppearanceSettingsPage tab="conceal-metabase" />}
     />
-    <Route path="cloud" component={CloudSettingsPage} />
+    <Route path="cloud" component={CloudSettingsPage} /> */}
     <Route path="*" component={NotFound} />
   </Route>
 );

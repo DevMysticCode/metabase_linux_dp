@@ -71,7 +71,7 @@ export const DashCardMenuItems = ({
         items.push({
           key: "MB_EDIT_QUESTION",
           iconName: "pencil",
-          label: t`Edit question`,
+          label: t`Edit KPI`,
           onClick: () => onEditQuestion(question),
         });
       }

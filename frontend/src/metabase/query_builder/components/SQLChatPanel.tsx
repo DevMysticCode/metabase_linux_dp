@@ -37,12 +37,12 @@ interface SQLChatPanelProps {
 
 // Available AI models
 const AI_MODELS = [
-  { value: "Data-Analyst", label: "Data Analyst (Most Trusted)" },
-  // { value: "gpt-4", label: "GPT-4 (Most Capable)" },
-  // { value: "gpt-3.5-turbo", label: "GPT-3.5 Turbo (Fast)" },
-  // { value: "claude-3-sonnet", label: "Claude 3 Sonnet" },
-  // { value: "claude-3-haiku", label: "Claude 3 Haiku (Fastest)" },
-  // { value: "gemini-pro", label: "Gemini Pro" },
+  // { value: "Data-Analyst", label: "Data Analyst (Most Trusted)" },
+  { value: "gpt-4", label: "GPT-4 (Most Capable)" },
+  { value: "gpt-3.5-turbo", label: "GPT-3.5 Turbo (Fast)" },
+  { value: "claude-3-sonnet", label: "Claude 3 Sonnet" },
+  { value: "claude-3-haiku", label: "Claude 3 Haiku (Fastest)" },
+  { value: "gemini-pro", label: "Gemini Pro" },
 ];
 
 export const SQLChatPanel = ({ onInsertSQL }: SQLChatPanelProps) => {

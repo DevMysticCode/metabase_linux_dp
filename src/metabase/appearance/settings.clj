@@ -18,7 +18,7 @@
   :type       :string
   :audit      :getter
   :feature    :whitelabel
-  :default    "Metabase")
+  :default    "Vibe")
 
 (defsetting site-name
   (deferred-tru "The name used for this instance of {0}."
@@ -42,6 +42,15 @@
   :encryption :no
   :type       :integer
   :visibility :public
+  :audit      :getter)
+
+(defsetting home-redirect-url
+  (deferred-tru "URL to redirect to when clicking the home logo. If empty, defaults to Metabase home (/). Can be a full URL like https://example.com or a relative path.")
+  :encryption :no
+  :visibility :public
+  :export?    true
+  :type       :string
+  :default    ""
   :audit      :getter)
 
 (defn- coerce-to-relative-url

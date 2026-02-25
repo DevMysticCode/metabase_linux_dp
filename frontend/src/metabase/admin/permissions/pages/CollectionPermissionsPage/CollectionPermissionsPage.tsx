@@ -120,7 +120,6 @@ function CollectionsPermissionsPageView({
       route={route}
       onSave={savePermissions}
       onLoad={() => loadPermissions()}
-      helpContent={<CollectionPermissionsHelp />}
     >
       <PermissionsSidebar {...sidebar} onSelect={navigateToItem} />
 

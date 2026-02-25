@@ -73,7 +73,7 @@ export const useCommandPaletteBasicActions = ({
     if (hasDataAccess) {
       actions.push({
         id: "create-new-question",
-        name: t`New question`,
+        name: t`New KPI`,
         section: "basic",
         icon: "insight",
         perform: () => {

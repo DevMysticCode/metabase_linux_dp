@@ -89,12 +89,12 @@ function ProfileLinkInner({
     const showOnboardingLink = !isNewInstance && canAccessOnboardingPage;
 
     return [
-      {
-        title: t`Account settings`,
-        icon: null,
-        link: Urls.accountSettings(),
-        event: `Navbar;Profile Dropdown;Edit Profile`,
-      },
+      // {
+      //   title: t`Account settings`,
+      //   icon: null,
+      //   link: Urls.accountSettings(),
+      //   event: `Navbar;Profile Dropdown;Edit Profile`,
+      // },
       showAdminSettingsItem && {
         title: t`Admin settings`,
         icon: null,
@@ -106,47 +106,47 @@ function ProfileLinkInner({
         icon: null,
         action: () => dispatch(setOpenModal("help")),
       },
-      {
-        separator: true,
-      },
-      helpLink.visible && {
-        title: t`Help`,
-        icon: null,
-        link: helpLink.href,
-        externalLink: true,
-        event: `Navbar;Profile Dropdown;About ${tag}`,
-      },
-      showOnboardingLink && {
-        // eslint-disable-next-line no-literal-metabase-strings -- This string only shows for non-whitelabeled instances
-        title: t`How to use Metabase`,
-        icon: null,
-        link: "/getting-started",
-        event: `Navbar;Profile Dropdown;Getting Started`,
-      },
-      {
-        title: t`Report an issue`,
-        icon: null,
-        action: () => {
-          trackErrorDiagnosticModalOpened("profile-menu");
-          openDiagnostics();
-        },
-        event: `Navbar;Profile Dropdown;Report Bug`,
-      },
-      {
-        title: t`About ${applicationName}`,
-        icon: null,
-        action: () => openModal("about"),
-        event: `Navbar;Profile Dropdown;About ${tag}`,
-      },
-      {
-        separator: true,
-      },
-      {
-        title: t`Sign out`,
-        icon: null,
-        action: () => onLogout(),
-        event: `Navbar;Profile Dropdown;Logout`,
-      },
+      // {
+      //   separator: true,
+      // },
+      // helpLink.visible && {
+      //   title: t`Help`,
+      //   icon: null,
+      //   link: helpLink.href,
+      //   externalLink: true,
+      //   event: `Navbar;Profile Dropdown;About ${tag}`,
+      // },
+      // showOnboardingLink && {
+      //   // eslint-disable-next-line no-literal-metabase-strings -- This string only shows for non-whitelabeled instances
+      //   title: t`How to use Metabase`,
+      //   icon: null,
+      //   link: "/getting-started",
+      //   event: `Navbar;Profile Dropdown;Getting Started`,
+      // },
+      // {
+      //   title: t`Report an issue`,
+      //   icon: null,
+      //   action: () => {
+      //     trackErrorDiagnosticModalOpened("profile-menu");
+      //     openDiagnostics();
+      //   },
+      //   event: `Navbar;Profile Dropdown;Report Bug`,
+      // },
+      // {
+      //   title: t`About ${applicationName}`,
+      //   icon: null,
+      //   action: () => openModal("about"),
+      //   event: `Navbar;Profile Dropdown;About ${tag}`,
+      // },
+      // {
+      //   separator: true,
+      // },
+      // {
+      //   title: t`Sign out`,
+      //   icon: null,
+      //   action: () => onLogout(),
+      //   event: `Navbar;Profile Dropdown;Logout`,
+      // },
     ].filter((item) => !!item);
   };
 

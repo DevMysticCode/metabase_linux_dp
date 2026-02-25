@@ -168,7 +168,7 @@ describe("issue 19776", { tags: "@OSS" }, () => {
     cy.visit("/");
 
     cy.findByTestId("app-bar").button("New").click();
-    H.popover().findByText("Question").click();
+    H.popover().findByText("KPI").click();
     H.entityPickerModalTab("Collections").click(); // now you see it
     H.entityPickerModal()
       .button(/Filter/)
@@ -190,7 +190,7 @@ describe("issue 19776", { tags: "@OSS" }, () => {
     cy.findByTestId("undo-list").findByText("Trashed model");
 
     cy.findByTestId("app-bar").button("New").click();
-    H.popover().findByText("Question").click();
+    H.popover().findByText("KPI").click();
     H.entityPickerModalTab("Collections").click(); // now you don't
     H.entityPickerModal()
       .button(/Filter/)

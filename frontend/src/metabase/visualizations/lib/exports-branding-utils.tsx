@@ -1,8 +1,6 @@
 import ReactDOMServer from "react-dom/server";
 import { t } from "ttag";
 
-import BrandingLogo from "metabase/public/components/EmbedFrame/LogoBadge/metabase_logo_with_text.svg?component";
-
 type BrandingSize = "xs" | "s" | "m" | "l" | "xl" | "xxl" | "xxxl";
 
 export const getBrandingSize = (width: number): BrandingSize => {
@@ -73,14 +71,6 @@ export const getBrandingConfig = (size: BrandingSize): BrandingConfig => {
 export const createBrandingElement = (size: BrandingSize) => {
   const { fz, h, ly, m, p } = getBrandingConfig(size);
 
-  const LOGO_ASCPECT_RATIO = 4.0625;
-  const LOGO_HEIGHT = ly;
-  const LOGO_WIDTH = LOGO_HEIGHT * LOGO_ASCPECT_RATIO;
-
-  const LogoComponent = (
-    <BrandingLogo width={LOGO_WIDTH} height={LOGO_HEIGHT} />
-  );
-
   const container = document.createElement("div");
   container.style.cssText = `
     height: ${h}px;
@@ -92,29 +82,17 @@ export const createBrandingElement = (size: BrandingSize) => {
     justify-content: ${size === "xs" ? "center" : "flex-end"};
   `;
 
-  if (size !== "xs") {
-    const brandingCopy = document.createElement("span");
-    brandingCopy.textContent = t`Made with`;
-    brandingCopy.style.cssText = `
-      font-family: "Lato", sans-serif;
-      font-size: ${fz}px;
-      color: var(--mb-color-text-medium);
-      display: inline-block;
-      margin-inline-end: ${m}px;
-      vertical-align: middle;
-      line-height: 1;
-    `;
-    container.appendChild(brandingCopy);
-  }
-
-  const logoDataUrl = svgComponentToBase64(LogoComponent);
-
-  const logo = document.createElement("img");
-  logo.src = logoDataUrl;
-  logo.width = LOGO_WIDTH;
-  logo.height = LOGO_HEIGHT;
-
-  container.appendChild(logo);
+  const brandingCopy = document.createElement("span");
+  brandingCopy.textContent = t`Made with Vibe`;
+  brandingCopy.style.cssText = `
+    font-family: "Lato", sans-serif;
+    font-size: ${fz}px;
+    color: var(--mb-color-text-medium);
+    display: inline-block;
+    vertical-align: middle;
+    line-height: 1;
+  `;
+  container.appendChild(brandingCopy);
 
   return container;
 };

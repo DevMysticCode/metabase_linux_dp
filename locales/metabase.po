@@ -22162,7 +22162,7 @@ msgid "Edit Link"
 msgstr ""
 
 #: frontend/src/metabase/dashboard/components/DashCard/DashCardMenu/DashCardMenuItems.tsx:75
-msgid "Edit question"
+msgid "Edit KPI"
 msgstr ""
 
 #: frontend/src/metabase/dashboard/components/DashCard/DashCardMenu/DashCardMenuItems.tsx:91

@@ -12,7 +12,7 @@ describe("metabase > scenarios > navbar > new menu", () => {
 
   it("question item opens question notebook editor", () => {
     H.popover().within(() => {
-      cy.findByText("Question").click();
+      cy.findByText("KPI").click();
     });
 
     cy.url("should.contain", "/question/notebook#");

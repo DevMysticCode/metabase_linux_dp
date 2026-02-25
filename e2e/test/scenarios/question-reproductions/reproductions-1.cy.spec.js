@@ -1010,7 +1010,7 @@ describe("issue 19742", () => {
     // eslint-disable-next-line no-unscoped-text-selectors -- deprecated usage
     cy.findByText("New").click();
 
-    H.popover().findByText("Question").click();
+    H.popover().findByText("KPI").click();
     H.entityPickerModal().within(() => {
       H.entityPickerModalTab("Tables").click();
       cy.findByText("Orders").should("exist");
@@ -1029,7 +1029,7 @@ describe("issue 19742", () => {
 
     // eslint-disable-next-line no-unscoped-text-selectors -- deprecated usage
     cy.findByText("New").click();
-    H.popover().findByText("Question").click();
+    H.popover().findByText("KPI").click();
 
     H.entityPickerModal().within(() => {
       H.entityPickerModalTab("Tables").click();

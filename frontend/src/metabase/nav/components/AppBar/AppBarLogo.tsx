@@ -2,6 +2,7 @@ import type { MouseEvent } from "react";
 
 import LogoIcon from "metabase/common/components/LogoIcon";
 import { useIsAtHomepageDashboard } from "metabase/common/hooks/use-is-at-homepage-dashboard";
+import { useSetting } from "metabase/common/hooks";
 
 import { LogoLink } from "./AppBarLogo.styled";
 
@@ -19,13 +20,25 @@ export function AppBarLogo({
   onLogoClick,
 }: AppBarLogoProps): JSX.Element | null {
   const isAtHomepageDashboard = useIsAtHomepageDashboard();
+  const homeRedirectUrl = useSetting("home-redirect-url");
 
   if (!isLogoVisible) {
     return null;
   }
 
+  // Determine the target URL
+  const targetUrl = homeRedirectUrl || "/";
+  const isExternalUrl = /^https?:\/\//.test(targetUrl);
+
   const handleClick = (event: MouseEvent) => {
-    // Prevent navigating to the dashboard homepage when a user is already there
+    // If it's an external URL, navigate using window.location
+    if (isExternalUrl) {
+      event.preventDefault();
+      window.location.href = targetUrl;
+      return;
+    }
+
+    // For internal URLs, prevent navigating to the dashboard homepage when a user is already there
     // https://github.com/metabase/metabase/issues/43800
     if (isAtHomepageDashboard) {
       event.preventDefault();
@@ -35,7 +48,7 @@ export function AppBarLogo({
 
   return (
     <LogoLink
-      to="/"
+      to={isExternalUrl ? "#" : targetUrl}
       isSmallAppBar={Boolean(isSmallAppBar)}
       onClick={handleClick}
       disabled={!isNavBarEnabled}

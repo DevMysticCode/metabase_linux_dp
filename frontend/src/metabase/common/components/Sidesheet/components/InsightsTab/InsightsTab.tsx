@@ -5,7 +5,7 @@ import { Tabs } from "metabase/ui";
 
 /** This tab just shows the Insights upsell */
 const _InsightsTab = () => {
-  return <Tabs.Tab value="insights">{t`Insights`}</Tabs.Tab>;
+  return null;
 };
 
 export const InsightsTab = UpsellWrapper(_InsightsTab);

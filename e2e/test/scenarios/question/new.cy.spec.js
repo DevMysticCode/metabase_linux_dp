@@ -250,7 +250,7 @@ describe("scenarios > question > new", () => {
       cy.findByText("New").click();
     });
 
-    H.popover().findByText("Question").click();
+    H.popover().findByText("KPI").click();
 
     H.entityPickerModal().within(() => {
       H.entityPickerModalTab("Tables").click();
@@ -359,7 +359,7 @@ describe("scenarios > question > new", () => {
       H.visitCollection(THIRD_COLLECTION_ID);
 
       cy.findByLabelText("Navigation bar").findByText("New").click();
-      H.popover().findByText("Question").click();
+      H.popover().findByText("KPI").click();
       H.entityPickerModal().within(() => {
         H.entityPickerModalTab("Tables").click();
         cy.findByText("Orders").click();
@@ -410,7 +410,7 @@ describe("scenarios > question > new", () => {
       H.visitCollection(THIRD_COLLECTION_ID);
 
       cy.findByLabelText("Navigation bar").findByText("New").click();
-      H.popover().findByText("Question").click();
+      H.popover().findByText("KPI").click();
       H.entityPickerModal().within(() => {
         H.entityPickerModalTab("Tables").click();
         cy.findByText("Orders").click();
@@ -506,7 +506,7 @@ describe("scenarios > question > new", () => {
       // adding that will fail a lot of other tests and I don't want to deal with that yet.
       cy.visit("/");
       cy.findByTestId("app-bar").button("New").click();
-      H.popover().findByText("Question").click();
+      H.popover().findByText("KPI").click();
     });
 
     it("should hide public collections when selecting a dashboard for a question in a personal collection", () => {

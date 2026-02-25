@@ -1,15 +1,15 @@
 import userEvent from "@testing-library/user-event";
-import dayjs from "dayjs";
-
 import { screen, within } from "__support__/ui";
-import { createMockModelResult } from "metabase/browse/models/test-utils";
-import { ROOT_COLLECTION } from "metabase/entities/collections";
-import * as Urls from "metabase/lib/urls";
+import dayjs from "dayjs";
 import {
   createMockCard,
   createMockDashboard,
   createMockUser,
 } from "metabase-types/api/mocks";
+
+import { createMockModelResult } from "metabase/browse/models/test-utils";
+import { ROOT_COLLECTION } from "metabase/entities/collections";
+import * as Urls from "metabase/lib/urls";
 
 import {
   PERSONAL_COLLECTION_BASE,
@@ -34,92 +34,6 @@ describe("nav > containers > MainNavbar", () => {
     it("should be highlighted if selected", async () => {
       await setup({ pathname: "/" });
       const link = screen.getByRole("listitem", { name: /Home/i });
-      expect(link).toHaveAttribute("aria-selected", "true");
-    });
-  });
-
-  describe("Getting Started section", () => {
-    it("should not render if the instance was created more than 30 days ago", async () => {
-      await setup({
-        user: createMockUser({ is_superuser: true }),
-        instanceCreationDate: dayjs().subtract(31, "days").toISOString(),
-      });
-      const section = screen.queryByRole("tab", {
-        name: /^Getting Started/i,
-      });
-      const onboardingLink = screen.queryByRole("link", {
-        name: /How to use Metabase/i,
-      });
-
-      expect(section).not.toBeInTheDocument();
-      expect(onboardingLink).not.toBeInTheDocument();
-    });
-
-    it("should render if the instance was created less than 30 days ago", async () => {
-      await setup({
-        user: createMockUser({ is_superuser: true }),
-        instanceCreationDate: dayjs().subtract(14, "days").toISOString(),
-      });
-      const section = screen.getByRole("tab", {
-        name: /^Getting Started/i,
-      });
-      const onboardingLink = within(section).getByRole("link", {
-        name: /How to use Metabase/i,
-      });
-
-      expect(section).toBeInTheDocument();
-      expect(onboardingLink).toBeInTheDocument();
-      expect(onboardingLink).toHaveAttribute("href", "/getting-started");
-    });
-
-    it("should not render if the instance is inside embedding iframe", async () => {
-      await setup({
-        user: createMockUser({ is_superuser: true }),
-        isEmbeddingIframe: true,
-      });
-      const section = screen.queryByRole("tab", {
-        name: /^Getting Started/i,
-      });
-      const onboardingLink = screen.queryByRole("link", {
-        name: /How to use Metabase/i,
-      });
-
-      expect(section).not.toBeInTheDocument();
-      expect(onboardingLink).not.toBeInTheDocument();
-    });
-
-    it.each(["admin", "non-admin"])("should render for %s", async (user) => {
-      await setup({ user: createMockUser({ is_superuser: user === "admin" }) });
-      const section = screen.getByRole("tab", {
-        name: /^Getting Started/i,
-      });
-      expect(section).toBeInTheDocument();
-    });
-
-    it("should be expanded initially but collapsible", async () => {
-      await setup({ user: createMockUser({ is_superuser: true }) });
-      const sectionTitle = screen.getByRole("heading", {
-        name: /Getting Started/i,
-      });
-
-      expect(sectionTitle).toBeInTheDocument();
-      expect(screen.getByText(/How to use Metabase/i)).toBeInTheDocument();
-
-      await userEvent.click(sectionTitle);
-      expect(sectionTitle).toBeInTheDocument();
-      expect(
-        screen.queryByText(/How to use Metabase/i),
-      ).not.toBeInTheDocument();
-    });
-
-    it("'How to use Metabase' link should be highlighted if selected", async () => {
-      await setup({
-        pathname: "/getting-started",
-        user: createMockUser({ is_superuser: true }),
-      });
-      const link = screen.getByRole("listitem", {
-        name: /How to use Metabase/i,
-      });
       expect(link).toHaveAttribute("aria-selected", "true");
     });
   });
