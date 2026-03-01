@@ -1,7 +1,7 @@
 /* eslint-disable react/prop-types */
 
 import cx from "classnames";
-import { forwardRef } from "react";
+import { forwardRef, useCallback, useEffect, useState } from "react";
 import { match } from "ts-pattern";
 import { t } from "ttag";
 import _ from "underscore";
@@ -89,6 +89,9 @@ const ViewInner = forwardRef(function _ViewInner(props, ref) {
     isShowingTemplateTagsEditor,
     isShowingDataReference,
     isShowingSnippetSidebar,
+    toggleDataReference,
+    toggleSnippetSidebar,
+    toggleTemplateTagsEditor,
   } = props;
 
   // if we don't have a question at all or no databases then we are initializing, so keep it simple
@@ -97,6 +100,53 @@ const ViewInner = forwardRef(function _ViewInner(props, ref) {
       <LoadingAndErrorWrapper className={CS.fullHeight} loading ref={ref} />
     );
   }
+
+  const [isShowingAIPanel, setIsShowingAIPanel] = useState(false);
+
+  const toggleAIPanel = useCallback(() => {
+    if (toggleDataReference && isShowingDataReference) {
+      toggleDataReference();
+    }
+    if (toggleSnippetSidebar && isShowingSnippetSidebar) {
+      toggleSnippetSidebar();
+    }
+    if (toggleTemplateTagsEditor && isShowingTemplateTagsEditor) {
+      toggleTemplateTagsEditor();
+    }
+
+    setIsShowingAIPanel((isOpen) => !isOpen);
+  }, [
+    isShowingDataReference,
+    isShowingSnippetSidebar,
+    isShowingTemplateTagsEditor,
+    toggleDataReference,
+    toggleSnippetSidebar,
+    toggleTemplateTagsEditor,
+  ]);
+
+  useEffect(() => {
+    if (
+      (isShowingDataReference ||
+        isShowingSnippetSidebar ||
+        isShowingTemplateTagsEditor) &&
+      isShowingAIPanel
+    ) {
+      setIsShowingAIPanel(false);
+    }
+  }, [
+    isShowingDataReference,
+    isShowingSnippetSidebar,
+    isShowingTemplateTagsEditor,
+    isShowingAIPanel,
+  ]);
+
+  const handleInsertSQL = useCallback((sql) => {
+    window.dispatchEvent(
+      new CustomEvent("metabase-insert-sql", {
+        detail: { sql },
+      }),
+    );
+  }, []);
 
   const query = question.query();
   const { isNative } = Lib.queryDisplayInfo(question.query());
@@ -173,7 +223,8 @@ const ViewInner = forwardRef(function _ViewInner(props, ref) {
     (isNative &&
       (isShowingTemplateTagsEditor ||
         isShowingDataReference ||
-        isShowingSnippetSidebar));
+        isShowingSnippetSidebar ||
+        isShowingAIPanel));
 
   const rightSidebarWidth = match({
     isShowingTimelineSidebar,
@@ -229,13 +280,21 @@ const ViewInner = forwardRef(function _ViewInner(props, ref) {
             showLeftSidebar={showLeftSidebar}
             showRightSidebar={showRightSidebar}
             {...props}
+            isShowingAIPanel={isShowingAIPanel}
+            toggleAIPanel={toggleAIPanel}
+            onInsertSQL={handleInsertSQL}
           />
           <ViewSidebar
             side="right"
             isOpen={showRightSidebar}
             width={rightSidebarWidth}
           >
-            <ViewRightSidebarContainer {...props} />
+            <ViewRightSidebarContainer
+              {...props}
+              isShowingAIPanel={isShowingAIPanel}
+              toggleAIPanel={toggleAIPanel}
+              onInsertSQL={handleInsertSQL}
+            />
           </ViewSidebar>
         </Flex>
       </Flex>

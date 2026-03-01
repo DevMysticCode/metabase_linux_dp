@@ -14,4 +14,5 @@ export type SidebarFeatures = {
   snippets?: boolean;
   promptInput?: boolean;
   formatQuery?: boolean;
+  aiAssistant?: boolean;
 };

@@ -1,5 +1,13 @@
 import { useElementSize } from "@mantine/hooks";
 import cx from "classnames";
+import * as Lib from "metabase-lib";
+import type {
+  CardId,
+  DatabaseId,
+  DatasetQuery,
+  NativeQuerySnippet,
+  ParameterId,
+} from "metabase-types/api";
 import {
   type ReactNode,
   forwardRef,
@@ -16,17 +24,9 @@ import { SnippetFormModal } from "metabase/query_builder/components/template_tag
 import type { QueryModalType } from "metabase/query_builder/constants";
 import { useNotebookScreenSize } from "metabase/query_builder/hooks/use-notebook-screen-size";
 import { Button, Flex, Icon, Stack, Tooltip } from "metabase/ui";
-import * as Lib from "metabase-lib";
 import type Question from "metabase-lib/v1/Question";
 import type Database from "metabase-lib/v1/metadata/Database";
 import type NativeQuery from "metabase-lib/v1/queries/NativeQuery";
-import type {
-  CardId,
-  DatabaseId,
-  DatasetQuery,
-  NativeQuerySnippet,
-  ParameterId,
-} from "metabase-types/api";
 
 import {
   CodeMirrorEditor,
@@ -71,6 +71,7 @@ type NativeQueryEditorProps = Omit<CodeMirrorEditorProps, "query"> & {
   isResultDirty?: boolean;
   isRunnable?: boolean;
   isRunning?: boolean;
+  isShowingAIPanel?: boolean;
   isShowingDataReference?: boolean;
   isShowingSnippetSidebar?: boolean;
   isShowingTemplateTagsEditor?: boolean;
@@ -80,6 +81,7 @@ type NativeQueryEditorProps = Omit<CodeMirrorEditorProps, "query"> & {
     | null;
   nativeEditorSelectedText?: string | null;
   onAcceptProposed?: (query: DatasetQuery) => void;
+  onInsertSQL?: (sql: string) => void;
   onOpenModal?: (modalType: QueryModalType) => void;
   onRejectProposed?: () => void;
   onSetDatabaseId?: (id: DatabaseId) => void;
@@ -101,6 +103,7 @@ type NativeQueryEditorProps = Omit<CodeMirrorEditorProps, "query"> & {
   setParameterValue?: (parameterId: ParameterId, value: string) => void;
   sidebarFeatures?: SidebarFeatures;
   toggleDataReference?: () => void;
+  toggleAIPanel?: () => void;
   toggleSnippetSidebar?: () => void;
   toggleTemplateTagsEditor?: () => void;
   topBarInnerContent?: ReactNode;
@@ -132,12 +135,14 @@ export const NativeQueryEditor = forwardRef<
     isResultDirty = false,
     isRunnable = false,
     isRunning = false,
+    isShowingAIPanel = false,
     isShowingDataReference = false,
     isShowingSnippetSidebar = false,
     isShowingTemplateTagsEditor = false,
     modalSnippet,
     nativeEditorSelectedText,
     onAcceptProposed,
+    onInsertSQL,
     onOpenModal,
     onRejectProposed,
     onSetDatabaseId,
@@ -160,8 +165,10 @@ export const NativeQueryEditor = forwardRef<
       snippets: true,
       promptInput: true,
       formatQuery: true,
+      aiAssistant: true,
     },
     toggleDataReference,
+    toggleAIPanel,
     toggleSnippetSidebar,
     topBarInnerContent,
   } = props;
@@ -204,15 +211,12 @@ export const NativeQueryEditor = forwardRef<
     }
   }, [nativeEditorSelectedText, isSelectedTextPopoverOpen]);
 
-  const handleChange = useCallback(
-    (queryText: string) => {
-      if (query.queryText() !== queryText) {
-        const updatedQuery = query.setQueryText(queryText);
-        setDatasetQuery(updatedQuery);
-      }
-    },
-    [query, setDatasetQuery],
-  );
+  function handleChange(queryText: string) {
+    if (query.queryText() !== queryText) {
+      const updatedQuery = query.setQueryText(queryText);
+      setDatasetQuery(updatedQuery);
+    }
+  }
 
   const handleSnippetUpdate = useCallback(
     (newSnippet: NativeQuerySnippet, oldSnippet: NativeQuerySnippet) => {
@@ -227,12 +231,40 @@ export const NativeQueryEditor = forwardRef<
     setSelectedTextPopoverOpen(true);
   }, []);
 
-  const focusEditor = useCallback(() => {
+  function focusEditor() {
     if (readOnly) {
       return;
     }
     editorRef.current?.focus();
-  }, [readOnly]);
+  }
+
+  useEffect(() => {
+    const handleSQLInsertEvent = (event: Event) => {
+      if (!(event instanceof CustomEvent)) {
+        return;
+      }
+
+      const sql = event.detail?.sql;
+      if (typeof sql !== "string" || !sql.length) {
+        return;
+      }
+
+      if (query.queryText() !== sql) {
+        setDatasetQuery(query.setQueryText(sql));
+      }
+
+      if (!readOnly) {
+        editorRef.current?.focus();
+      }
+
+      onInsertSQL?.(sql);
+    };
+
+    window.addEventListener("metabase-insert-sql", handleSQLInsertEvent);
+    return () => {
+      window.removeEventListener("metabase-insert-sql", handleSQLInsertEvent);
+    };
+  }, [onInsertSQL, query, readOnly, setDatasetQuery]);
 
   const toggleEditor = useCallback(() => {
     setIsNativeEditorOpen?.(!isNativeEditorOpen, shouldOpenDataReference);
@@ -290,6 +322,7 @@ export const NativeQueryEditor = forwardRef<
           isRunning={isRunning}
           hasParametersList={hasParametersList}
           isResultDirty={isResultDirty}
+          isShowingAIPanel={isShowingAIPanel}
           isShowingDataReference={isShowingDataReference}
           onOpenModal={onOpenModal}
           isShowingTemplateTagsEditor={isShowingTemplateTagsEditor}
@@ -301,6 +334,7 @@ export const NativeQueryEditor = forwardRef<
           isNativeEditorOpen={isNativeEditorOpen}
           toggleEditor={toggleEditor}
           toggleDataReference={toggleDataReference}
+          toggleAIPanel={toggleAIPanel}
           toggleSnippetSidebar={toggleSnippetSidebar}
           setParameterValue={setParameterValue}
           setDatasetQuery={setDatasetQuery}

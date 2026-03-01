@@ -20,6 +20,8 @@ import type {
   TimelineEvent,
 } from "metabase-types/api";
 
+import { AIPanel } from "./AIPanel";
+
 interface NativeQueryRightSidebarProps {
   question: Question;
   timelineEvents: TimelineEvent[];
@@ -27,6 +29,7 @@ interface NativeQueryRightSidebarProps {
   toggleTemplateTagsEditor: () => void;
   toggleDataReference: () => void;
   toggleSnippetSidebar: () => void;
+  toggleAIPanel?: () => void;
   showTimelineEvents: () => void;
   hideTimelineEvents: () => void;
   selectTimelineEvents: () => void;
@@ -36,6 +39,7 @@ interface NativeQueryRightSidebarProps {
   isShowingTemplateTagsEditor: boolean;
   isShowingDataReference: boolean;
   isShowingSnippetSidebar: boolean;
+  isShowingAIPanel?: boolean;
   isShowingTimelineSidebar: boolean;
   isShowingQuestionInfoSidebar: boolean;
   isShowingQuestionSettingsSidebar: boolean;
@@ -51,6 +55,7 @@ interface NativeQueryRightSidebarProps {
   getEmbeddedParameterVisibility: (
     slug: string,
   ) => EmbeddingParameterVisibility;
+  onInsertSQL?: (sql: string) => void;
 }
 
 export const NativeQueryRightSidebar = (
@@ -63,6 +68,7 @@ export const NativeQueryRightSidebar = (
     toggleTemplateTagsEditor,
     toggleDataReference,
     toggleSnippetSidebar,
+    toggleAIPanel,
     showTimelineEvents,
     hideTimelineEvents,
     selectTimelineEvents,
@@ -72,17 +78,20 @@ export const NativeQueryRightSidebar = (
     isShowingTemplateTagsEditor,
     isShowingDataReference,
     isShowingSnippetSidebar,
+    isShowingAIPanel,
     isShowingTimelineSidebar,
     isShowingQuestionInfoSidebar,
     isShowingQuestionSettingsSidebar,
     isShowingAIQuestionAnalysisSidebar,
     onCloseAIQuestionAnalysisSidebar,
+    onInsertSQL,
   } = props;
 
   return match({
     isShowingTemplateTagsEditor,
     isShowingDataReference,
     isShowingSnippetSidebar,
+    isShowingAIPanel,
     isShowingTimelineSidebar,
     isShowingQuestionInfoSidebar,
     isShowingQuestionSettingsSidebar,
@@ -104,6 +113,11 @@ export const NativeQueryRightSidebar = (
     .with({ isShowingSnippetSidebar: true }, () => (
       <SnippetSidebar {...props} onClose={toggleSnippetSidebar} />
     ))
+    .with({ isShowingAIPanel: true }, () =>
+      toggleAIPanel && onInsertSQL ? (
+        <AIPanel onClose={toggleAIPanel} onInsertSQL={onInsertSQL} />
+      ) : null,
+    )
     .with({ isShowingTimelineSidebar: true }, () => (
       <TimelineSidebar
         {...props}

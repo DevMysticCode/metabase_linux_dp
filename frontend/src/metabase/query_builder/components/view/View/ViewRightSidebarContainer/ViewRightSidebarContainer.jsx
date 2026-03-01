@@ -13,6 +13,9 @@ export const ViewRightSidebarContainer = (props) => {
     isShowingAIQuestionAnalysisSidebar,
     isShowingSummarySidebar,
     isShowingTimelineSidebar,
+    isShowingAIPanel,
+    toggleAIPanel,
+    onInsertSQL,
     onCloseAIQuestionAnalysisSidebar,
     onCloseQuestionInfo,
     onCloseSummary,
@@ -31,7 +34,12 @@ export const ViewRightSidebarContainer = (props) => {
   const { isNative } = Lib.queryDisplayInfo(question.query());
 
   return isNative ? (
-    <NativeQueryRightSidebar {...props} />
+    <NativeQueryRightSidebar
+      {...props}
+      isShowingAIPanel={isShowingAIPanel}
+      toggleAIPanel={toggleAIPanel}
+      onInsertSQL={onInsertSQL}
+    />
   ) : (
     <StructuredQueryRightSidebar
       deselectTimelineEvents={deselectTimelineEvents}

@@ -43,6 +43,7 @@ interface ViewNativeQueryEditorProps {
   isShowingDataReference: boolean;
   isShowingTemplateTagsEditor: boolean;
   isShowingSnippetSidebar: boolean;
+  isShowingAIPanel?: boolean;
 
   readOnly?: boolean;
   canChangeDatabase?: boolean;
@@ -71,8 +72,10 @@ interface ViewNativeQueryEditorProps {
   setParameterValue: (parameterId: ParameterId, value: string) => void;
   onOpenModal: (modalType: QueryModalType) => void;
   toggleDataReference: () => void;
+  toggleAIPanel?: () => void;
   toggleTemplateTagsEditor: () => void;
   toggleSnippetSidebar: () => void;
+  onInsertSQL?: (sql: string) => void;
   cancelQuery?: () => void;
   closeSnippetModal: () => void;
   onSetDatabaseId?: (id: DatabaseId) => void;

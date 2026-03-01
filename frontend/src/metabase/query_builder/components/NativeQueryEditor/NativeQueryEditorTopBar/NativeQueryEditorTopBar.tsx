@@ -29,6 +29,7 @@ interface NativeQueryEditorTopBarProps extends PropsWithChildren {
   isRunning: boolean;
   isResultDirty: boolean;
   isShowingSnippetSidebar: boolean;
+  isShowingAIPanel?: boolean;
   isShowingDataReference: boolean;
   isShowingTemplateTagsEditor: boolean;
   isNativeEditorOpen: boolean;
@@ -45,6 +46,7 @@ interface NativeQueryEditorTopBarProps extends PropsWithChildren {
   toggleEditor?: () => void;
   toggleDataReference?: () => void;
   toggleSnippetSidebar?: () => void;
+  toggleAIPanel?: () => void;
   setIsNativeEditorOpen?: (isOpen: boolean) => void;
   onFormatQuery?: () => void;
   onSetDatabaseId?: (id: DatabaseId) => void;
@@ -79,12 +81,14 @@ const NativeQueryEditorTopBar = forwardRef<
     isShowingDataReference,
     isShowingTemplateTagsEditor,
     isShowingSnippetSidebar,
+    isShowingAIPanel,
     onFormatQuery,
     onOpenModal,
     setIsNativeEditorOpen,
     toggleEditor,
     toggleDataReference,
     toggleSnippetSidebar,
+    toggleAIPanel,
     onSetDatabaseId,
     hasParametersList = true,
     setDatasetQuery,
@@ -163,6 +167,8 @@ const NativeQueryEditorTopBar = forwardRef<
             isShowingDataReference={isShowingDataReference}
             isShowingTemplateTagsEditor={isShowingTemplateTagsEditor}
             isShowingSnippetSidebar={isShowingSnippetSidebar}
+            isShowingAIPanel={isShowingAIPanel}
+            toggleAIPanel={toggleAIPanel}
             toggleDataReference={toggleDataReference}
             toggleSnippetSidebar={toggleSnippetSidebar}
             onOpenModal={onOpenModal}

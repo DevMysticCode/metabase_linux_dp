@@ -26,10 +26,12 @@ interface NativeQueryEditorActionButtonsProps {
   isShowingDataReference: boolean;
   isShowingTemplateTagsEditor: boolean;
   isShowingSnippetSidebar: boolean;
+  isShowingAIPanel?: boolean;
   runQuery?: () => void;
   cancelQuery?: () => void;
   toggleDataReference?: () => void;
   toggleSnippetSidebar?: () => void;
+  toggleAIPanel?: () => void;
   onOpenModal?: (modalType: QueryModalType) => void;
   onFormatQuery?: () => void;
 }
@@ -44,6 +46,8 @@ export const NativeQueryEditorActionButtons = (
     features,
     toggleDataReference,
     onFormatQuery,
+    toggleAIPanel,
+    isShowingAIPanel,
   } = props;
 
   // hide the snippet sidebar if there aren't any visible snippets/collections
@@ -56,6 +60,7 @@ export const NativeQueryEditorActionButtons = (
 
   // Default to true if not explicitly set to false
   const showFormatButton = features.formatQuery !== false;
+  const showAIAssistant = features.aiAssistant !== false;
 
   return (
     <Flex
@@ -89,6 +94,18 @@ export const NativeQueryEditorActionButtons = (
             p={0}
             leftSection={<Icon name="format_code" size={ICON_SIZE} />}
             onClick={onFormatQuery}
+          />
+        </Tooltip>
+      )}
+      {showAIAssistant && toggleAIPanel && (
+        <Tooltip label={t`AI Assistant`}>
+          <Button
+            variant={isShowingAIPanel ? "filled" : "subtle"}
+            className={S.button}
+            aria-label={t`AI Assistant`}
+            p={0}
+            leftSection={<Icon name="bolt" size={ICON_SIZE} />}
+            onClick={toggleAIPanel}
           />
         </Tooltip>
       )}
