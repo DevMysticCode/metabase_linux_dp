@@ -166,3 +166,7 @@ CLAUDE.local.md
 
 /logs
 /.clojure-mcp
+*.zip
+*.dump
+*.sql
+*Zone.Identifier
